@@ -1,0 +1,161 @@
+.app {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse 900px 500px at 10% -10%, #e3eef1 0%, transparent 70%),
+    radial-gradient(ellipse 700px 500px at 90% 100%, #e8eaed 0%, transparent 70%),
+    var(--bg);
+  position: relative;
+}
+
+.app.auth-backdrop {
+  background: linear-gradient(135deg, var(--brand-navy) 0%, var(--brand-teal) 100%);
+}
+
+.workspace {
+  width: min(1180px, 100%);
+  height: min(800px, calc(100vh - 48px));
+  min-height: 620px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  overflow: hidden;
+}
+
+.loading-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow);
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.btn-primary,
+.btn-secondary {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fbfffe;
+  box-shadow: 0 2px 8px rgba(47, 143, 122, 0.18);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+}
+
+.btn-secondary {
+  background: #f2f6f5;
+  color: #42524f;
+  border: 1px solid #dbe5e2;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #ebf2f0;
+}
+
+.btn-primary:disabled,
+.btn-secondary:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.session-loading-screen {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.session-loading-screen .MuiCircularProgress-root {
+  color: #ffffff;
+}
+
+.mui-circular-loading {
+  display: inline-block;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: mui-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes mui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+    height: calc(60vh - 48px);
+    min-height: 0;
+  }
+
+  .workspace .sidebar {
+    border-right: none;
+    border-bottom: none;
+    max-height: none;
+    height: 100%;
+  }
+
+  .workspace .chat-panel {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .workspace.mobile-chat-closed .chat-panel {
+    display: none;
+  }
+
+  .workspace.mobile-chat-open .sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 10px;
+  }
+
+  .workspace {
+    min-height: calc(100vh - 20px);
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .app.auth-backdrop {
+    padding: 0;
+    background: #ffffff;
+  }
+}
