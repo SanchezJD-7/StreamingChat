@@ -20,6 +20,12 @@
   display: flex;
   align-items: center;
   gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.chat-header-info {
+  min-width: 0;
 }
 
 .back-btn {
@@ -58,6 +64,9 @@
   font-size: 15px;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .chat-subtitle {

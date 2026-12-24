@@ -72,7 +72,7 @@ export function ChatPanel({ currentUser, selectedChat, messages, draft, onDraftC
           <div className="brand-mark" aria-hidden="true">
             <img src={logo} alt="" className="brand-logo" />
           </div>
-          <div>
+          <div className="chat-header-info">
             <p className="chat-title">{chatTitle}</p>
             <p className="chat-subtitle">
               <span className="status-dot" aria-hidden="true" />

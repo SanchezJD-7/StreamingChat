@@ -84,6 +84,8 @@
 
 .list-item {
   width: 100%;
+  min-width: 0;
+  overflow: hidden;
   text-align: left;
   border: none;
   border-color: #bfd8d1;
@@ -112,6 +114,9 @@
   font-size: 14px;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .list-item-meta {
@@ -119,6 +124,9 @@
   margin-top: 4px;
   font-size: 12px;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .empty-list {
