@@ -115,9 +115,16 @@
 }
 
 @media (max-width: 960px) {
+  .app:not(.auth-backdrop) {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+
   .workspace {
     grid-template-columns: 1fr;
-    height: calc(60vh - 48px);
+    height: 100%;
     min-height: 0;
   }
 
@@ -148,7 +155,6 @@
   }
 
   .workspace {
-    min-height: calc(100vh - 20px);
     border-radius: 16px;
   }
 }
